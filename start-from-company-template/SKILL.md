@@ -1,6 +1,6 @@
 ---
 name: start-from-company-template
-description: Use whenever you are asked to create a PowerPoint deck or a Word document (a review, proposal, report, briefing, procedure, letter, plan). Finds the company template that fits the work and builds the new file from it, reusing the template's example slides, layouts and fields and extending them where the content needs it, instead of starting from a blank file or inventing a design.
+description: Use whenever you are asked to create a PowerPoint deck or a Word document (a review, proposal, report, briefing, procedure, letter, plan). Finds the company template that fits the work and builds the new file from it, reusing the template's example slides, layouts and fields and extending them where the content needs it, instead of starting from a blank file or inventing a design. If there is no template and the user did not ask for one, it steps aside.
 ---
 
 # Start from the company template
@@ -47,8 +47,18 @@ one line per template (format, example slides, layouts, fields). Pick the one th
 work: the right format first (a deck needs a PowerPoint template), then the purpose its name and
 example slides show (a board or business review template for a quarterly review, not a training
 or event template), then organisation over workgroup over personal. Ask the user in one line only
-if two fit equally well. If none fits, ask them to attach their template, and say that without
-it the result will not match their brand. Never fall back to a blank file silently.
+if two fit equally well.
+
+If you find no template:
+
+- **The user asked for their template** ("our company template", "the usual template", "our
+  brand"): ask them in one line to attach it, and say that without it the result will not match
+  their brand. Do not build until they answer.
+- **The user did not mention a template, or says they have none:** this skill does not apply.
+  Make the file the way you normally would, and add one line to the hand-over: attaching their
+  company template next time puts the file in their brand.
+
+Never pass off a file without the template as one built on it.
 
 If the user points to an earlier file ("like last quarter's deck"), use it for content and
 structure only, and still build on the template. If that file is not on the current template

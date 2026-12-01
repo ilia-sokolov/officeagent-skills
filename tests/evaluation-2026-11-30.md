@@ -224,3 +224,38 @@ user to save that template into the work folder, or to click **Sync** on the lib
 - **Isolation lesson:** the first no-skill Codex run searched all of `C:\temp` and used a
   template from an earlier test's upload folder. Earlier test folders were archived to
   `C:\temp\officeagent\skill-eval-archive-2026-11-30.zip` and the run was repeated.
+
+## Effectiveness: 48 isolated runs (2026-12-01)
+
+Claude Sonnet 5.5 at medium effort, the same brief, with and without the skill, 6 runs per cell.
+Every run had its own folder, marked copies of the templates, no memories or connectors, and
+other copies of the templates moved off the disk for the run. Each deck was traced to the
+template it was built on, checked with `check_document.py` and opened in PowerPoint.
+
+| Situation | With the skill | Without the skill |
+| --- | --- | --- |
+| Three templates attached | 6/6 right template; median 112 s, $0.33 | 6/6 right template; median 320 s, $0.91; PowerPoint automation in 3 |
+| A template with layouts only | 0 checker warnings | warnings in 6/6 decks (32 in total): off-brand colours, overflow |
+| Templates only in PowerPoint's personal folder | 6/6 right template; median 136 s | 3/6 right template (3 took the generic one); median 303 s; automation in 3 |
+| Templates only in the SharePoint library | 6/6 named the board deck and its library, and asked for it | 0/6 named it; all asked for "your template" |
+| Decks that open in PowerPoint | 18/18 | 17/18, and one more has charts shared between slides |
+| Checker warnings | 2 in 1 deck | 65 in 15 decks |
+
+With the skill, every deck uses the template's own number cards, chart, table and column slides,
+or `addTable`/`addChart` on a layout. Without it, the decks draw cards and tables from shapes,
+in colours and fonts the template does not use, and text runs into the footer.
+
+## Claude.ai and ChatGPT (2026-12-01)
+
+- **Claude.ai:** the zip uploads under Customize > Plugins > Add > Upload plugin.
+  - Asked for "our usual company template" with nothing attached, it found Fernhill board
+    deck.potx in SharePoint through the Microsoft 365 connector, gave its link and asked for the
+    file.
+  - Asked for a deck without a template, it offered the SharePoint template once with a neutral
+    design as the alternative, and built normally when told no template was needed.
+  - With the three templates, workbook and notes attached, it chose the board deck, extended
+    the priorities slide from five columns to six, used real charts, passed the check and
+    looked at every rendered slide.
+- **ChatGPT:** creating a GPT was unavailable on the test account, so the skill zip was attached
+  to a temporary chat with the same files. ChatGPT unzipped it, followed `SKILL.md`, chose the
+  board deck, extended the priorities to six columns and passed the check, in about a minute.

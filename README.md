@@ -11,8 +11,11 @@ move it into the template by hand.
 
 **`start-from-company-template`** makes the agent work like you do:
 
-1. **Find the template.** An attached template, your organisation's template library through
-   Microsoft 365, or Office's own template folders on your computer. You configure nothing.
+1. **Find the template.** The template you attach. With Microsoft 365 connected, it searches your
+   organisation's template library and tells you which template fits and where it is, so you can
+   attach it (the connector cannot hand over the file itself). A coding agent on your computer
+   also finds the templates Office shows under File > New. You configure nothing. If you have no
+   template and did not ask for one, it steps aside.
 2. **Copy it.** A .potx becomes a new .pptx, a .dotx a new .docx. The template stays as it is.
 3. **Pick the right slides.** The template's example slides for each point (big numbers, chart,
    table, diagram), not a design of its own.
@@ -22,17 +25,24 @@ move it into the template by hand.
 ### Use it in Claude
 
 1. Download `start-from-company-template.zip` from the [latest release](../../releases/latest).
-2. In Claude, open **Settings**, find **Skills** (under Capabilities) and upload the zip. Code
-   execution must be on.
+2. In Claude, open **Customize > Plugins**, choose **Add > Upload plugin** and upload the zip.
+   **Code execution and file creation** must be on (Settings > Capabilities).
 3. In a chat, attach your template and your material and ask: *"Make the Q3 review deck."*
-   If Claude is connected to Microsoft 365, you can skip attaching the template.
+   If you forget the template and Claude is connected to Microsoft 365, it finds your
+   organisation's template and asks you to attach that one.
 
 To try it first, attach `samples/Fernhill presentation.potx`, a fictional company's template.
 
 ### Use it in ChatGPT
 
-Open the "Start from my template" GPT (link in the release notes), attach your template and
-material, and ask. The instructions it runs are in [`chatgpt/`](chatgpt/).
+Attach `start-from-company-template.zip` with your template and material, and start your message
+with:
+
+> start-from-company-template.zip (attached) is a skill. In Code Interpreter, unzip it into
+> /mnt/data/skill, read /mnt/data/skill/start-from-company-template/SKILL.md and follow it
+> exactly. You are not on my computer, so skip step 1.4. Give me the finished file as a download.
+
+To set it up once as a custom GPT instead, see [`chatgpt/`](chatgpt/).
 
 ### Microsoft 365 Copilot
 
@@ -48,8 +58,8 @@ workgroup template folders by itself.
 
 - It creates new documents. It does not edit existing ones with tracked changes.
 - In Claude and ChatGPT your template is uploaded to that service. Check your company's policy.
-- The check catches charts that would break the file, example text left in, and text or tables
-  likely to run off a slide. It cannot see the page like a person, so open the file once before
+- The check catches charts that would break the file, example text left in, text or tables
+  likely to run off a slide, colours and fonts that are not the template's, and leftover Markdown. It cannot see the page like a person, so open the file once before
   you send it.
 
 ## Want it on your own files?
