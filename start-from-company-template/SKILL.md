@@ -144,6 +144,7 @@ Each entry reuses an example (`"from": <index>`, optionally `"columns": n`) or a
 
 **Word:** write a plan and run `python scripts/build_doc.py "<copy>.docx" plan.json "<output>.docx"`
 to fill content controls, replace the example paragraphs, fill tables and remove what is not used.
+See `reference/word-templates.md` for repeated controls and tables with merged cells.
 
 Then always run `python scripts/check_document.py "<output>" --template "<template>" --render pages`.
 Fix every ERROR. For each WARN, fix it (shorter text, fewer rows, another example slide) and run

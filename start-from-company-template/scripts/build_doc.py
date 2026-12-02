@@ -11,7 +11,8 @@ Usage: python build_doc.py <document.docx> <plan.json> <output.docx>
   "properties": {"title": "...", "subject": "..."}
 
 Text keeps the formatting of the paragraph and run it replaces. Lists of paragraphs repeat the
-first paragraph's style. Tables grow or shrink by copying their last row.
+first paragraph's style. A control key fills all matching controls in the document body.
+Tables grow or shrink by copying their last row. Table fills require unmerged cells.
 """
 import copy
 import json
@@ -55,6 +56,7 @@ def write_paragraphs(first_p, value):
 
 
 def fill_control(doc, key, value):
+    filled = False
     for sdt in doc.element.body.iter(qn("w:sdt")):
         pr = sdt.find(qn("w:sdtPr"))
         if pr is None:
@@ -82,8 +84,8 @@ def fill_control(doc, key, value):
                 t = runs[0].makeelement(qn("w:t"), {})
                 t.text = text
                 runs[0].append(t)
-        return True
-    return False
+        filled = True
+    return filled
 
 
 def main():
@@ -113,6 +115,13 @@ def main():
         if not 1 <= i <= len(doc.tables):
             fail(f"no table {i} (the document has {len(doc.tables)})")
         table = doc.tables[i - 1]
+        if table._tbl.xpath(
+            "./w:tr/w:tc/w:tcPr/w:gridSpan[@w:val > 1] | "
+            "./w:tr/w:tc/w:tcPr/w:hMerge | "
+            "./w:tr/w:tc/w:tcPr/w:vMerge"
+        ):
+            fail(f"table {i} has merged cells. Remove it from the table plan or unmerge "
+                 "the cells in a copy of the template.")
         rows = spec["rows"]
         ncols = len(table.columns)
         while len(table.rows) < len(rows):
