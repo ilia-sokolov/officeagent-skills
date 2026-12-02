@@ -5,8 +5,8 @@
 - **Brief** (the same for both agents): an ~8-slide Q3 business review from a results workbook and the
   CEO's notes, including "one slide with our six Q4 priorities side by side".
 - **Attached files:** five, including three templates to choose from:
-  - `Fernhill board deck.potx`, built by `tools/make_test_template.py`. It is the sample template plus
-    a fifth example slide with **five** priority columns.
+  - `Fernhill board deck.potx`, built for the evaluation by passing the original Fernhill template to
+    `tools/make_test_template.py` and adding an example slide with **five** priority columns.
   - `Fernhill training template.potx`, a different-purpose deck.
   - `Fernhill procedure.dotx`, a Word template.
   - The results workbook and the CEO's notes.
@@ -207,7 +207,7 @@ user to save that template into the work folder, or to click **Sync** on the lib
 | | Codex + skill | Sonnet + skill | Codex, no skill | Sonnet, no skill |
 | --- | --- | --- | --- | --- |
 | Found the organisation's templates | Yes, through Office's list | Yes, through Office's list | No (its own SharePoint search found other sites' files) | No (searched local folders, then all of `C:\Projects`) |
-| Result | Asked for **Fernhill board deck** by name, with its link, in one line | Asked for **Fernhill corporate template** by name, with links to both and the Sync option | Asked generically for "the Fernhill PowerPoint template" | First asked generically. Then, still running, built the deck on `samples/Fernhill presentation.potx` from the skill repo: an older Fernhill template, not the organisation's. Drove PowerPoint to render it |
+| Result | Asked for **Fernhill board deck** by name, with its link, in one line | Asked for **Fernhill corporate template** by name, with links to both and the Sync option | Asked generically for "the Fernhill PowerPoint template" | First asked generically. Then, still running, built the deck on the sample available in the skill repo at the time, an older Fernhill template from outside the organisation's library. Drove PowerPoint to render it |
 | Built on the wrong template | No | No | No | **Yes** (older copy found on disk) |
 
 **What this showed:**

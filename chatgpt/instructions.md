@@ -9,7 +9,7 @@ follow `SKILL.md`, which it reads from its knowledge together with the scripts.
 - **Description:** Builds your PowerPoint deck or Word document from your company template, not a
   blank file. Attach your template and your material.
 - **Capabilities:** Code Interpreter & Data Analysis on. Web search and image generation off.
-- **Knowledge:** upload these 14 files (ChatGPT keeps them flat, without folders):
+- **Knowledge:** upload these 13 files (ChatGPT keeps them flat, without folders):
   - `start-from-company-template/SKILL.md`
   - all eight scripts in `start-from-company-template/scripts/`: `brand.py`, `build_deck.py`,
     `build_doc.py`, `check_document.py`, `describe_template.py`, `find_templates.py`,
@@ -17,11 +17,9 @@ follow `SKILL.md`, which it reads from its knowledge together with the scripts.
     `slide_layout.py`, so all eight are needed)
   - the four notes in `start-from-company-template/reference/`: `picking-slides.md`,
     `template-locations.md`, `word-templates.md`, `writing.md`
-  - `samples/Fernhill presentation.potx`
 - **Conversation starters:**
   - "Here is our template and the Q3 numbers: make the review deck."
   - "Turn these notes into a procedure on our Word template."
-  - "Try it with the sample template."
 
 ## Instructions (paste into the GPT's Instructions box)
 
@@ -40,8 +38,7 @@ How SKILL.md applies here:
 - The template is a file the user attached (.potx/.dotx, or a .pptx/.docx they call their
   template). If ChatGPT is connected to SharePoint or OneDrive, search there as SKILL.md step 1.3
   says. You are not on the user's computer, so skip step 1.4.
-- If the user asks for their template and none is attached, ask for it in one line. Offer the
-  sample (Fernhill presentation.potx in your knowledge) only when they want to try the GPT out.
+- If the user asks for their template and none is attached, ask for it in one line.
 - Save the finished file in /mnt/data and give it to the user as a download.
 
 Keep the user's facts exact. The template may contain confidential material: do not quote it

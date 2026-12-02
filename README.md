@@ -24,14 +24,12 @@ move it into the template by hand.
 
 ### Use it in Claude
 
-1. Download `start-from-company-template.zip` from the [latest release](../../releases/latest).
+1. Download [`start-from-company-template.zip`](https://github.com/ilia-sokolov/officeagent-skills/releases/latest/download/start-from-company-template.zip).
 2. In Claude, open **Customize > Plugins**, choose **Add > Upload plugin** and upload the zip.
    **Code execution and file creation** must be on (Settings > Capabilities).
 3. In a chat, attach your template and your material and ask: *"Make the Q3 review deck."*
    If you forget the template and Claude is connected to Microsoft 365, it finds your
    organisation's template and asks you to attach that one.
-
-To try it first, attach `samples/Fernhill presentation.potx`, a fictional company's template.
 
 ### Use it in ChatGPT
 
@@ -82,4 +80,4 @@ Whoever owns the template can make agents (and people) use it better:
 
 ## License
 
-MIT. The sample template and its figures are fictional.
+MIT.

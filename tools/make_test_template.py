@@ -1,10 +1,11 @@
-"""Build the test template: the Fernhill sample plus a five-column example slide.
+"""Add a five-column example slide to a supplied PowerPoint template.
 
-Usage: python tools/make_test_template.py <output.potx>
+Usage: python tools/make_test_template.py <input.potx> <output.potx>
 
 The extra slide ("Five priorities", five cards with a coral bar, a heading and a short text) lets
 tests check that an agent makes a six-column version when the content has six items.
 """
+import io
 import os
 import subprocess
 import sys
@@ -17,7 +18,6 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.util import Pt
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SAMPLE = os.path.join(ROOT, "samples", "Fernhill presentation.potx")
 SCRIPTS = os.path.join(ROOT, "start-from-company-template", "scripts")
 PURPLE, CORAL, MUTED, WHITE = RGBColor(0x45, 0x22, 0x7A), RGBColor(0xFF, 0x6B, 0x57), RGBColor(0x5A, 0x64, 0x78), RGBColor(0xFF, 0xFF, 0xFF)
 
@@ -46,11 +46,16 @@ def text(slide, x, y, w, h, value, size, color, bold=False, name=None):
 
 
 def main():
-    out = sys.argv[1]
-    work = tempfile.mkdtemp()
-    deck = os.path.join(work, "deck.pptx")
-    subprocess.run([sys.executable, os.path.join(SCRIPTS, "template_to_doc.py"), SAMPLE, deck], check=True)
-    prs = Presentation(deck)
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    source, out = sys.argv[1:]
+    with tempfile.TemporaryDirectory() as work:
+        deck = os.path.join(work, "deck.pptx")
+        subprocess.run(
+            [sys.executable, os.path.join(SCRIPTS, "template_to_doc.py"), source, deck],
+            check=True,
+        )
+        prs = Presentation(deck)
     layout = next(l for l in prs.slide_layouts if l.name == "Title Only")
     s = prs.slides.add_slide(layout)
     s.shapes.title.text = "Five priorities for the year"
@@ -66,8 +71,9 @@ def main():
         bar.name = f"Card bar {i}"
         text(s, x + 16, 176, width - 32, 30, head, 20, PURPLE, True, f"Heading {i}")
         text(s, x + 16, 214, width - 32, 120, body, 14, MUTED, False, f"Text {i}")
-    prs.save(deck)
-    with zipfile.ZipFile(deck) as zin, zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zout:
+    package = io.BytesIO()
+    prs.save(package)
+    with zipfile.ZipFile(package) as zin, zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zout:
         for item in zin.infolist():
             data = zin.read(item.filename)
             if item.filename == "[Content_Types].xml":
