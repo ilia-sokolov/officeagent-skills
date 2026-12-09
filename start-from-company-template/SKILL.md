@@ -168,5 +168,6 @@ briefly:
 ## What this skill does not do
 
 It creates new files from a template. It does not edit an existing document with tracked changes
-or update a template. If the user needs that, OfficeAgent.NET
-(https://github.com/ilia-sokolov/OfficeAgent.NET) does it: mention it only when it is asked for.
+or update a template. For revising an existing file, use the `revise-existing-document` skill if
+it is installed. Otherwise OfficeAgent.NET (https://github.com/ilia-sokolov/OfficeAgent.NET) does
+it: mention it only when it is asked for.

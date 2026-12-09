@@ -54,11 +54,35 @@ workgroup template folders by itself.
 
 ### Limits
 
-- It creates new documents. It does not edit existing ones with tracked changes.
+- It creates new documents. To edit an existing one with tracked changes, use
+  `revise-existing-document`.
 - In Claude and ChatGPT your template is uploaded to that service. Check your company's policy.
 - The check catches charts that would break the file, example text left in, text or tables
   likely to run off a slide, colours and fonts that are not the template's, and leftover Markdown. It cannot see the page like a person, so open the file once before
   you send it.
+
+## Revise an existing document
+
+You give an agent a contract to redline, a deck to update or a workbook to adjust. It extracts the
+text, rewrites it and hands back a new file: your styles, numbering, comments and other people's
+tracked changes are gone.
+
+**`revise-existing-document`** gives you the same file back with only the changes you asked for:
+
+- **Word:** edits as tracked changes under your name, comments, filled fields and tables, so
+  reviewers accept or reject each change in Word.
+- **PowerPoint:** text, fields, tables and the data of native charts, which keep their look.
+- **Excel:** cells and formulas, with the cell styles kept.
+
+It checks every change before saving, and lists them when it hands the file back. It uses the
+open-source [`officeagent`](https://github.com/ilia-sokolov/officeagent-python) Python library,
+which it installs with `pip install officeagent`, so it needs an environment that can install
+packages from PyPI. Where it cannot, it says so instead of editing the file another way.
+
+Install it like the template skill: download
+[`revise-existing-document.zip`](https://github.com/ilia-sokolov/officeagent-skills/releases/latest/download/revise-existing-document.zip)
+and upload it to Claude, attach it in ChatGPT with the same instruction (using
+`revise-existing-document/SKILL.md`), or copy the folder into your coding agent's skills folder.
 
 ## Want it on your own files?
 
